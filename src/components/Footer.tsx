@@ -1,15 +1,8 @@
+import { Link } from 'react-router'
 import logo from '../assets/WhiteBgLogoOptimized.webp'
 import { MOBILE_APP_URL } from '../links'
 
-interface FooterProps {
-  onRegister: () => void
-  onContact?: () => void
-  onPrivacy?: () => void
-  onTerms?: () => void
-  onRefund?: () => void
-}
-
-export default function Footer({ onRegister, onContact, onPrivacy, onTerms, onRefund }: FooterProps) {
+export default function Footer() {
   return (
     <footer className="bg-navy text-white pt-12 sm:pt-15 pb-8 mt-5">
       <div className="cp-in">
@@ -22,59 +15,43 @@ export default function Footer({ onRegister, onContact, onPrivacy, onTerms, onRe
               The distributed printing network turning campus print shops into always‑on, pre‑paid businesses.
             </p>
             <div className="flex gap-2.5">
-              <a className="w-9.5 h-9.5 cursor-not-allowed rounded-[11px] bg-white/10 flex items-center justify-center text-[15px] font-bold">in</a>
-              <a className="w-9.5 h-9.5 cursor-not-allowed rounded-[11px] bg-white/10 flex items-center justify-center text-[15px] font-bold">𝕏</a>
-              <a className="w-9.5 h-9.5 cursor-not-allowed rounded-[11px] bg-white/10 flex items-center justify-center text-[15px] font-bold">f</a>
+              <a href="https://www.linkedin.com/company/wecodepk" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-9.5 h-9.5 rounded-[11px] bg-white/10 flex items-center justify-center text-[15px] font-bold">in</a>
+              <a href="https://x.com/wecode_pk" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="w-9.5 h-9.5 rounded-[11px] bg-white/10 flex items-center justify-center text-[15px] font-bold">𝕏</a>
+              <a href="https://facebook.com/wecodepk" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9.5 h-9.5 rounded-[11px] bg-white/10 flex items-center justify-center text-[15px] font-bold">f</a>
             </div>
           </div>
           <div>
             <div className="font-sora font-bold text-[13px] text-white/50 uppercase tracking-[.5px] mb-4">Get started</div>
             <div className="flex flex-col gap-3 text-[14.5px] text-white/75">
-              <a onClick={onRegister} className="cursor-pointer">Register your shop</a>
-              <a href="#how">How it works</a>
-              <a href="#why">Why partner</a>
-              <a href="#download">Desktop app</a>
+              <Link to="/register" className="cursor-pointer">Register your shop</Link>
+              <Link to="/#how">How it works</Link>
+              <Link to="/#why">Why partner</Link>
+              <Link to="/#download">Desktop app</Link>
               <a href={MOBILE_APP_URL} target="_blank" rel="noopener noreferrer">Mobile app</a>
             </div>
           </div>
           <div>
             <div className="font-sora font-bold text-[13px] text-white/50 uppercase tracking-[.5px] mb-4">Company</div>
             <div className="flex flex-col gap-3 text-[14.5px] text-white/75">
-              <a href="#">About ClickPrint</a>
-              <a href="#faq">FAQ</a>
+              <Link to="/">About ClickPrint</Link>
+              <Link to="/#faq">FAQ</Link>
             </div>
           </div>
           <div>
             <div className="font-sora font-bold text-[13px] text-white/50 uppercase tracking-[.5px] mb-4">Get in touch</div>
             <div className="flex flex-col gap-3 text-[14.5px] text-white/75">
-              <a href="https://wa.me/923235400291" target='_blank'>WhatsApp: +92 323 5400291</a>
-              <a href="mailto:clickprintsupport@gmail.com" target='_blank'>clickprintsupport@gmail.com</a>
-              {onContact ? (
-                <a onClick={onContact} className="cursor-pointer hover:text-white transition-colors">Contact Us</a>
-              ) : (
-                <a href="https://wecode.com.pk/contact" target='_blank'>Contact Us</a>
-              )}
+              <a href="https://wa.me/923235400291" target='_blank' rel='noopener noreferrer'>WhatsApp: +92 323 5400291</a>
+              <a href="mailto:clickprintsupport@gmail.com" target='_blank' rel='noopener noreferrer'>clickprintsupport@gmail.com</a>
+              <Link to="/contact" className="cursor-pointer hover:text-white transition-colors">Contact Us</Link>
             </div>
           </div>
         </div>
         <div className="flex flex-col sm:flex-row justify-between items-center flex-wrap gap-3 pt-6 text-[13px] text-white/50">
-          <div>© 2026 ClickPrint. A product of <a href="https://wecode.com.pk/" target="_blank" className="text-white/70 hover:text-white/80 transition-colors duration-200 cursor-pointer">WeCode</a>.</div>
+          <div>© 2026 ClickPrint. A product of <a href="https://wecode.com.pk/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white/80 transition-colors duration-200 cursor-pointer">WeCode</a>.</div>
           <div className="flex gap-5.5">
-            {onPrivacy ? (
-              <a onClick={onPrivacy} className="cursor-pointer hover:text-white transition-colors">Privacy</a>
-            ) : (
-              <a href="https://wecode.com.pk/privacy" target='_blank'>Privacy</a>
-            )}
-            {onTerms ? (
-              <a onClick={onTerms} className="cursor-pointer hover:text-white transition-colors">Terms</a>
-            ) : (
-              <a href="https://wecode.com.pk/terms" target='_blank'>Terms</a>
-            )}
-            {onRefund ? (
-              <a onClick={onRefund} className="cursor-pointer hover:text-white transition-colors">Refund</a>
-            ) : (
-              <a href="https://wecode.com.pk/refund" target='_blank'>Refund</a>
-            )}
+            <Link to="/privacy" className="cursor-pointer hover:text-white transition-colors">Privacy</Link>
+            <Link to="/terms" className="cursor-pointer hover:text-white transition-colors">Terms</Link>
+            <Link to="/refund" className="cursor-pointer hover:text-white transition-colors">Refund</Link>
           </div>
         </div>
       </div>

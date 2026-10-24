@@ -1,22 +1,6 @@
-import Footer from "../components/Footer";
+import { Link } from "react-router";
 
-interface RefundPageProps {
-	onHome: () => void;
-	onRegister: () => void;
-	onContact?: () => void;
-	onPrivacy?: () => void;
-	onTerms?: () => void;
-	onRefund?: () => void;
-}
-
-export default function RefundPage({
-	onHome,
-	onRegister,
-	onContact,
-	onPrivacy,
-	onTerms,
-	onRefund,
-}: RefundPageProps) {
+export default function RefundPage() {
 	return (
 		<>
 			<main className="min-h-[calc(100vh-74px)]">
@@ -29,12 +13,12 @@ export default function RefundPage({
 						}}
 					/>
 					<div className="cp-in relative max-w-220 pt-8 sm:pt-11 pb-14 sm:pb-20">
-						<a
-							onClick={onHome}
+						<Link
+							to="/"
 							className="cursor-pointer inline-flex items-center gap-1.75 text-muted hover:text-ink font-bold text-sm mb-4 sm:mb-5.5 transition-colors"
 						>
 							← Back to home
-						</a>
+						</Link>
 
 						<div className="bg-white rounded-[22px] sm:rounded-[26px] p-6 sm:p-10 shadow-[0_16px_44px_rgba(143,155,179,.14)] border border-line/60">
 							<div className="font-sora font-bold text-[12px] sm:text-[13px] tracking-[.6px] text-coral-deep uppercase">
@@ -155,13 +139,6 @@ export default function RefundPage({
 					</div>
 				</div>
 			</main>
-			<Footer
-				onRegister={onRegister}
-				onContact={onContact}
-				onPrivacy={onPrivacy}
-				onTerms={onTerms}
-				onRefund={onRefund}
-			/>
 		</>
 	);
 }

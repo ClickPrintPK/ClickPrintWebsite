@@ -1,15 +1,6 @@
 import type { ChangeEvent } from "react";
 import { useState } from "react";
-import Footer from "../components/Footer";
-
-interface RegisterPageProps {
-	onHome: () => void;
-	onRegister: () => void;
-	onContact?: () => void;
-	onPrivacy?: () => void;
-	onTerms?: () => void;
-	onRefund?: () => void;
-}
+import { Link } from "react-router";
 
 interface FormState {
 	ownerName: string;
@@ -27,14 +18,7 @@ const initialForm: FormState = {
 	address: "",
 };
 
-export default function RegisterPage({
-	onHome,
-	onRegister,
-	onContact,
-	onPrivacy,
-	onTerms,
-	onRefund,
-}: RegisterPageProps) {
+export default function RegisterPage() {
 	const [form, setForm] = useState<FormState>(initialForm);
 	const [submitted, setSubmitted] = useState(false);
 	const [submitting, setSubmitting] = useState(false);
@@ -165,9 +149,9 @@ export default function RegisterPage({
 					}}
 				/>
 				<div className="cp-in relative max-w-240 pt-8 sm:pt-11 pb-14 sm:pb-20">
-					<a onClick={onHome} className="cursor-pointer inline-flex items-center gap-1.75 text-muted font-bold text-sm mb-4 sm:mb-5.5">
+					<Link to="/" className="cursor-pointer inline-flex items-center gap-1.75 text-muted font-bold text-sm mb-4 sm:mb-5.5">
 						← Back to home
-					</a>
+					</Link>
 
 					{submitted ? (
 						/* success */
@@ -182,12 +166,12 @@ export default function RegisterPage({
 								Thanks, {ownerFirst}. Our team will verify <b>{shopNameOut}</b> and reach out on WhatsApp within 24 hours to get you
 								live.
 							</p>
-							<button
-								onClick={onHome}
-								className="cp-btn-primary border-none cursor-pointer font-manrope font-bold text-[15px] sm:text-[15.5px] text-white bg-coral px-7 sm:px-8 py-3.5 sm:py-3.75 rounded-[13px]"
+							<Link
+								to="/"
+								className="cp-btn-primary inline-flex items-center justify-center border-none cursor-pointer font-manrope font-bold text-[15px] sm:text-[15.5px] text-white bg-coral px-7 sm:px-8 py-3.5 sm:py-3.75 rounded-[13px]"
 							>
 								Back to home
-							</button>
+							</Link>
 						</div>
 					) : (
 						<div className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-6 sm:gap-8.5 items-start pb-10 sm:pb-15">
@@ -313,13 +297,6 @@ export default function RegisterPage({
 				</div>
 			</div>
 			</main>
-			<Footer
-				onRegister={onRegister}
-				onContact={onContact}
-				onPrivacy={onPrivacy}
-				onTerms={onTerms}
-				onRefund={onRefund}
-			/>
 		</>
 	);
 }

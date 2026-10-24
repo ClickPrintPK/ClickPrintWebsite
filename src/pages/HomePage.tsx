@@ -1,15 +1,7 @@
 import { useState, useRef, useEffect, type CSSProperties, type ReactNode } from "react";
 import qrCode from "../assets/qr-code.png";
-import Footer from "../components/Footer";
+import { Link } from "react-router";
 import { DESKTOP_APP_URL, MOBILE_APP_URL } from "../links";
-
-interface HomePageProps {
-	onRegister: () => void;
-	onContact?: () => void;
-	onPrivacy?: () => void;
-	onTerms?: () => void;
-	onRefund?: () => void;
-}
 
 function WindowsIcon({ className = "" }: { className?: string }) {
 	return (
@@ -115,7 +107,7 @@ function DownloadButton({
 	);
 }
 
-function Hero({ onRegister }: HomePageProps) {
+function Hero() {
 	return (
 		<section className="cp-hero relative z-30 overflow-hidden flex items-center min-h-[calc(100svh-98px)] sm:min-h-[calc(100svh-112px)]">
 			<div
@@ -136,12 +128,12 @@ function Hero({ onRegister }: HomePageProps) {
 						customers.
 					</p>
 					<div className="cp-rise [animation-delay:.2s] relative z-40 w-full max-w-95 mx-auto lg:mx-0 flex flex-col gap-3">
-						<button
-							onClick={onRegister}
-							className="w-full cp-btn-primary border-none cursor-pointer font-manrope font-bold text-[15px] sm:text-base text-white bg-coral px-6 sm:px-7.5 py-3.5 sm:py-4 rounded-[14px] animate-[cpPulse_2.6s_ease-in-out_infinite] whitespace-nowrap text-center"
+						<Link
+							to="/register"
+							className="w-full cp-btn-primary inline-flex items-center justify-center border-none cursor-pointer font-manrope font-bold text-[15px] sm:text-base text-white bg-coral px-6 sm:px-7.5 py-3.5 sm:py-4 rounded-[14px] animate-[cpPulse_2.6s_ease-in-out_infinite] whitespace-nowrap text-center"
 						>
 							Register your shop
-						</button>
+						</Link>
 						{/* app downloads */}
 						<div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
 							<DownloadButton compact label="Desktop App" />
@@ -153,7 +145,7 @@ function Hero({ onRegister }: HomePageProps) {
 					</div>
 					<div className="cp-rise [animation-delay:.28s] flex items-center gap-1.5 mt-4 sm:mt-5 text-muted text-[13px] sm:text-[13.5px] font-semibold justify-center lg:justify-start">
 						{/* Joined by 600+ shops with 1000 users */}
-						What are you waiting for? <button onClick={onRegister} className="hover:underline font-bold cursor-pointer">Register now!</button>
+						What are you waiting for? <Link to="/register" className="hover:underline font-bold cursor-pointer">Register now!</Link>
 					</div>
 				</div>
 
@@ -870,7 +862,7 @@ function Faq() {
 	);
 }
 
-function FinalCta({ onRegister }: HomePageProps) {
+function FinalCta() {
 	return (
 		<section className="pt-12 sm:pt-18 pb-10">
 			<div className="cp-in">
@@ -883,42 +875,29 @@ function FinalCta({ onRegister }: HomePageProps) {
 					<p className="relative text-[15px] sm:text-[17.5px] text-[rgba(5,58,46,.82)] max-w-130 mx-auto mb-6 sm:mb-7.5 font-semibold">
 						Register in two minutes and start receiving pre-paid jobs.
 					</p>
-					<button
-						onClick={onRegister}
-						className="cp-btn-primary relative border-none cursor-pointer font-manrope font-extrabold text-[15px] sm:text-[16.5px] text-white bg-coral px-7 sm:px-9.5 py-4 sm:py-4.25 rounded-[14px] shadow-[0_14px_34px_rgba(255,123,107,.4)]"
+					<Link
+						to="/register"
+						className="cp-btn-primary inline-flex items-center justify-center relative border-none cursor-pointer font-manrope font-extrabold text-[15px] sm:text-[16.5px] text-white bg-coral px-7 sm:px-9.5 py-4 sm:py-4.25 rounded-[14px] shadow-[0_14px_34px_rgba(255,123,107,.4)]"
 					>
 						Register your shop
-					</button>
+					</Link>
 				</div>
 			</div>
 		</section>
 	);
 }
 
-export default function HomePage({
-	onRegister,
-	onContact,
-	onPrivacy,
-	onTerms,
-	onRefund,
-}: HomePageProps) {
+export default function HomePage() {
 	return (
 		<main>
-			<Hero onRegister={onRegister} />
+			<Hero />
 			<StatsStrip />
 			<HowItWorks />
 			<WhyPartner />
 			<DownloadApp />
 			<Testimonials />
 			<Faq />
-			<FinalCta onRegister={onRegister} />
-			<Footer
-				onRegister={onRegister}
-				onContact={onContact}
-				onPrivacy={onPrivacy}
-				onTerms={onTerms}
-				onRefund={onRefund}
-			/>
+			<FinalCta />
 		</main>
 	);
 }

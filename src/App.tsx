@@ -1,112 +1,62 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header'
-import HomePage from './pages/HomePage'
-import RegisterPage from './pages/RegisterPage'
-import ContactPage from './pages/ContactPage'
-import PrivacyPage from './pages/PrivacyPage'
-import TermsPage from './pages/TermsPage'
-import RefundPage from './pages/RefundPage'
+import Footer from './components/Footer'
+import PageMetadata from './components/PageMetadata'
+import { siteRoutes } from './routes'
 
-type Route = 'home' | 'register' | 'contact' | 'privacy' | 'terms' | 'refund'
+function ScrollToLocation() {
+  const { pathname, hash, key } = useLocation()
 
-function getInitialRoute(): Route {
-  const path = window.location.pathname
-  if (path === '/register') return 'register'
-  if (path === '/contact') return 'contact'
-  if (path === '/privacy') return 'privacy'
-  if (path === '/terms') return 'terms'
-  if (path === '/refund') return 'refund'
-  return 'home'
+  useEffect(() => {
+    if (hash) {
+      let id = hash.slice(1)
+      try {
+        id = decodeURIComponent(id)
+      } catch {
+        // Malformed URL fragments should not break navigation.
+      }
+      const target = document.getElementById(id)
+      target?.scrollIntoView({ behavior: 'instant' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [pathname, hash, key])
+
+  return null
+}
+
+function NotFoundPage() {
+  return (
+    <>
+      <PageMetadata title="Page Not Found | ClickPrint" description="This page could not be found. Visit ClickPrint to print online or contact our support team." noIndex />
+      <main className="cp-in py-20 text-center">
+        <p className="font-sora font-bold text-blue mb-3">404</p>
+        <h1 className="font-sora font-extrabold text-3xl text-ink mb-4">Page not found</h1>
+        <p className="text-body mb-8">The page you’re looking for doesn’t exist or has moved.</p>
+        <Link to="/" className="cp-btn-primary inline-flex bg-coral text-white font-bold px-6 py-3 rounded-xl">Back to ClickPrint</Link>
+      </main>
+    </>
+  )
 }
 
 export default function App() {
-  const [route, setRoute] = useState<Route>(getInitialRoute)
-
-  const go = (next: Route) => {
-    const path = next === 'home' ? '/' : `/${next}`
-    history.pushState({ route: next }, '', path)
-    setRoute(next)
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }
-
-  useEffect(() => {
-    const onPopState = (e: PopStateEvent) => {
-      const r: Route = e.state?.route ?? getInitialRoute()
-      setRoute(r)
-      window.scrollTo({ top: 0, behavior: 'auto' })
-    }
-    window.addEventListener('popstate', onPopState)
-    return () => window.removeEventListener('popstate', onPopState)
-  }, [])
-
   return (
     <>
-      <Header
-        currentRoute={route}
-        isHome={route === 'home'}
-        onHome={() => go('home')}
-        onRegister={() => go('register')}
-        onContact={() => go('contact')}
-      />
-      {route === 'home' && (
-        <HomePage
-          onRegister={() => go('register')}
-          onContact={() => go('contact')}
-          onPrivacy={() => go('privacy')}
-          onTerms={() => go('terms')}
-          onRefund={() => go('refund')}
-        />
-      )}
-      {route === 'register' && (
-        <RegisterPage
-          onHome={() => go('home')}
-          onRegister={() => go('register')}
-          onContact={() => go('contact')}
-          onPrivacy={() => go('privacy')}
-          onTerms={() => go('terms')}
-          onRefund={() => go('refund')}
-        />
-      )}
-      {route === 'contact' && (
-        <ContactPage
-          onHome={() => go('home')}
-          onRegister={() => go('register')}
-          onContact={() => go('contact')}
-          onPrivacy={() => go('privacy')}
-          onTerms={() => go('terms')}
-          onRefund={() => go('refund')}
-        />
-      )}
-      {route === 'privacy' && (
-        <PrivacyPage
-          onHome={() => go('home')}
-          onRegister={() => go('register')}
-          onContact={() => go('contact')}
-          onPrivacy={() => go('privacy')}
-          onTerms={() => go('terms')}
-          onRefund={() => go('refund')}
-        />
-      )}
-      {route === 'terms' && (
-        <TermsPage
-          onHome={() => go('home')}
-          onRegister={() => go('register')}
-          onContact={() => go('contact')}
-          onPrivacy={() => go('privacy')}
-          onTerms={() => go('terms')}
-          onRefund={() => go('refund')}
-        />
-      )}
-      {route === 'refund' && (
-        <RefundPage
-          onHome={() => go('home')}
-          onRegister={() => go('register')}
-          onContact={() => go('contact')}
-          onPrivacy={() => go('privacy')}
-          onTerms={() => go('terms')}
-          onRefund={() => go('refund')}
-        />
-      )}
+      <ScrollToLocation />
+      <Header />
+      <Routes>
+        {siteRoutes.map(({ path, title, description, Component }) => (
+          <Route key={path} path={path} caseSensitive element={
+            <>
+              <PageMetadata path={path} title={title} description={description} />
+              <Component />
+            </>
+          } />
+        ))}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      <Footer />
     </>
   )
 }
